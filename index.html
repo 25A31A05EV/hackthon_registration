@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventX – Hackathon Registration & Team Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#events" class="brand">⚡ EventX</a>
+      <button id="navToggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#events" data-nav="events">Events</a>
+        <a href="#dashboard" data-nav="dashboard" class="auth-only">Dashboard</a>
+        <a href="#participants" data-nav="participants" class="auth-only">Participants</a>
+        <a href="#login" data-nav="login" class="guest-only">Login</a>
+        <a href="#register" data-nav="register" class="guest-only">Register</a>
+        <button id="logoutBtn" class="btn btn-small btn-outline auth-only" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Events view -->
+    <section id="view-events" class="view">
+      <h1>Available Hackathons</h1>
+      <p class="muted">Browse events, register your spot and build your team.</p>
+      <div id="eventList" class="grid"></div>
+    </section>
+
+    <!-- Login view -->
+    <section id="view-login" class="view small">
+      <div class="card auth-card">
+        <h1>Login</h1>
+        <p class="muted">Access your participant dashboard.</p>
+        <form id="loginForm" novalidate>
+          <label>Email
+            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </label>
+          <p id="loginError" class="form-error"></p>
+          <button class="btn btn-primary btn-block" type="submit">Login</button>
+        </form>
+        <p class="muted center">New here? <a href="#register">Create an account</a></p>
+      </div>
+    </section>
+
+    <!-- Register view -->
+    <section id="view-register" class="view small">
+      <div class="card auth-card">
+        <h1>Create Account</h1>
+        <p class="muted">Sign up to register for hackathons.</p>
+        <form id="registerForm" novalidate>
+          <label>Full Name
+            <input type="text" id="regUser" placeholder="Ada Lovelace" required>
+          </label>
+          <label>Email
+            <input type="email" id="regUserEmail" placeholder="you@example.com" required>
+          </label>
+          <label>Password (min 6 characters)
+            <input type="password" id="regUserPass" placeholder="••••••••" required minlength="6">
+          </label>
+          <label>Confirm Password
+            <input type="password" id="regUserPass2" placeholder="••••••••" required>
+          </label>
+          <p id="registerError" class="form-error"></p>
+          <button class="btn btn-primary btn-block" type="submit">Sign Up</button>
+        </form>
+        <p class="muted center">Already have an account? <a href="#login">Login</a></p>
+      </div>
+    </section>
+
+    <!-- Dashboard view (protected) -->
+    <section id="view-dashboard" class="view">
+      <div class="dash-head">
+        <div>
+          <h1 id="welcomeMsg">Dashboard</h1>
+          <p class="muted">Manage your registrations and teams.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span id="statRegs">0</span><small>Registrations</small></div>
+          <div class="stat"><span id="statTeams">0</span><small>Teams</small></div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <h2>My Registrations</h2>
+        <div id="regList"></div>
+      </div>
+
+      <div class="card section">
+        <h2>My Teams</h2>
+        <div id="teamList"></div>
+        <div class="team-forms">
+          <form id="createTeamForm" class="inline-form" novalidate>
+            <input type="text" id="teamName" placeholder="Team name" required>
+            <select id="teamEvent" required></select>
+            <button class="btn btn-primary" type="submit">Create Team</button>
+          </form>
+          <form id="joinTeamForm" class="inline-form" novalidate>
+            <input type="text" id="joinCode" placeholder="Join with team code" required>
+            <button class="btn btn-outline" type="submit">Join Team</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Participant records view (protected) -->
+    <section id="view-participants" class="view">
+      <h1>Participant Records</h1>
+      <p class="muted">Registered participants for every hackathon.</p>
+      <div id="participantList"></div>
+    </section>
+  </main>
+
+  <!-- Event registration modal -->
+  <div id="regModal" class="modal">
+    <div class="modal-box card">
+      <h3>Register: <span id="modalEventTitle"></span></h3>
+      <form id="regForm" novalidate>
+        <label>Full Name<input type="text" id="regName" readonly></label>
+        <label>Email<input type="email" id="regEmail" readonly></label>
+        <label>College / Organization
+          <input type="text" id="regCollege" placeholder="e.g. NxtGenSec Institute of Technology" required>
+        </label>
+        <label>Phone
+          <input type="tel" id="regPhone" placeholder="9876543210" pattern="[0-9+ ]{7,15}" required>
+        </label>
+        <p id="regModalError" class="form-error"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="regCancelBtn">Cancel</button>
+          <button class="btn btn-primary" type="submit">Confirm Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
